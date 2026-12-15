@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClipVault | خزينة الحملات والمهام الرقمية</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2a;
+      --border: #1f293d;
+      --primary: #3b82f6;
+      --accent: #10b981;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+    header {
+      background: rgba(11, 15, 25, 0.9);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.5px;
+    }
+    .logo span {
+      color: var(--primary);
+    }
+    .badge {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .hero {
+      text-align: center;
+      padding: 35px 20px;
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.12) 0%, rgba(19, 26, 42, 0.4) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 20px;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-box strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--primary);
+    }
+    .stat-box span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .tasks-grid {
+      display: grid;
+      gap: 16px;
+    }
+    .task-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .task-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+    .payout {
+      background: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .task-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover {
+      opacity: 0.92;
+    }
+    @media (max-width: 600px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 1.45rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">Clip<span>Vault</span></div>
+    <div class="badge">مجتمع 1,000 عضو</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>مركز مهام وحملات ClipVault</h1>
+      <p>منصة مهام رقمية وحملات ترويجية و CPA مصممة لأعضاء المجتمع لمتابعة العروض المتاحة وتنفيذ المهام بسهولة.</p>
+    </section>
+
+    <section class="stats">
+      <div class="stat-box">
+        <strong>1,000</strong>
+        <span>سعة المجتمع</span>
+      </div>
+      <div class="stat-box">
+        <strong>CPA &amp; Affiliate</strong>
+        <span>أنواع الحملات</span>
+      </div>
+      <div class="stat-box">
+        <strong>مباشر</strong>
+        <span>تحديث مستمر للمهام</span>
+      </div>
+    </section>
+
+    <section class="tasks-grid">
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">حملة نشر المقاطع القصيرة (TikTok / Reels)</div>
+          <div class="payout">عمولة حسب الأداء</div>
+        </div>
+        <p class="task-desc">قص المقاطع المحددة وإضافة العناوين الجذابة ونشرها حسب تعليمات الحملة المعتمدة.</p>
+        <a href="#join" class="btn">ابدأ المهمة</a>
+      </div>
+
+      <div class="task-card">
+        <div class="task-top">
+          <div class="task-title">مهام العروض والتسجيل (CPA Offers)</div>
+          <div class="payout">عائد لكل إجراء</div>
+        </div>
+        <p class="task-desc">ترويج روابط العروض المستهدفة ومتابعة التحويلات المقبولة ضمن شروط كل حملة.</p>
+        <a href="#join" class
