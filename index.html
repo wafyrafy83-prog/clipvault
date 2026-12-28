@@ -35,19 +35,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
     .brand { font-weight: 800; font-size: 1.15rem; }
     .brand span { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
     .btn {
       border: none;
       border-radius: 10px;
       padding: 10px 14px;
       cursor: pointer;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 700;
       background: var(--accent);
       color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
     .btn-green { background: var(--green); }
     .btn-outline {
@@ -65,9 +70,13 @@
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    .hero h1 { margin: 0; font-size: 1.7rem; }
     .hero p { margin: 0; color: var(--muted); }
+    .hero-links { display: flex; gap: 10px; flex-wrap: wrap; }
     .section {
       max-width: 1100px;
       margin: 20px auto 48px;
@@ -155,13 +164,19 @@
 <body>
   <header>
     <div class="brand">Twam <span>@twam.19</span></div>
-    <button class="btn" id="openCartBtn">السلة (<span id="cartCount">0</span>)</button>
+    <div class="nav-actions">
+      <a class="btn btn-outline" id="tiktokHeaderLink" href="https://www.tiktok.com/@twam.19?_r=1&_t=ZS-9CbkieFWGWN" target="_blank" rel="noopener">تيك توك</a>
+      <button class="btn" id="openCartBtn">السلة (<span id="cartCount">0</span>)</button>
+    </div>
   </header>
 
   <section class="hero">
     <div class="hero-box">
       <h1>تشكيلة حلوى التوأم Twam</h1>
       <p>اطلب منتجاتك مباشرة وأرسل الطلب عبر واتساب. الأسعار الحالية تجريبية وقابلة للتعديل.</p>
+      <div class="hero-links">
+        <a class="btn btn-outline" id="tiktokHeroLink" href="https://www.tiktok.com/@twam.19?_r=1&_t=ZS-9CbkieFWGWN" target="_blank" rel="noopener">حساب التوأم على تيك توك</a>
+      </div>
     </div>
   </section>
 
@@ -185,6 +200,10 @@
 
   <script>
     const WHATSAPP_NUMBER = "213000000000"; // غيّر الرقم إلى رقم الاستقبال الحقيقي
+    const TIKTOK_URL = "https://www.tiktok.com/@twam.19?_r=1&_t=ZS-9CbkieFWGWN";
+
+    document.getElementById("tiktokHeaderLink").href = TIKTOK_URL;
+    document.getElementById("tiktokHeroLink").href = TIKTOK_URL;
 
     const products = [
       {
@@ -192,14 +211,14 @@
         name: "مصاصة حامضة بذوق الكولا",
         desc: "عبوة مصاصات حامضة بنكهة الكولا من سلسلة Twam.",
         price: 350,
-        img: "IMG_1885.jpeg"
+        img: "IMG_1889.jpeg"
       },
       {
         id: "kiwi-candy",
         name: "حلوى Twam بذوق الكيوي",
         desc: "علبة حلوى Mini Stick بنكهة الكيوي.",
         price: 250,
-        img: "IMG_1886.jpeg"
+        img: "IMG_1888.jpeg"
       },
       {
         id: "peach-candy",
@@ -213,14 +232,14 @@
         name: "بذور دوار الشمس Twam",
         desc: "بذور محمصة ومملحة من سلسلة التوأم.",
         price: 300,
-        img: "IMG_1888.jpeg"
+        img: "IMG_1886.jpeg"
       },
       {
         id: "twam-gum",
         name: "علكة Twam",
         desc: "تشكيلة علكة بنكهات منعشة.",
         price: 200,
-        img: "IMG_1889.jpeg"
+        img: "IMG_1885.jpeg"
       }
     ];
 
