@@ -3,512 +3,313 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>عيادة الابتسامة الحديثة لطب الأسنان</title>
+  <title>التوأم | Twam — متجر الحلوى والمنتجات</title>
   <style>
     :root {
-      --primary: #0ea5e9;
-      --primary-dark: #0284c7;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --whatsapp: #22c55e;
-      --whatsapp-dark: #16a34a;
-      --radius: 16px;
+      --bg: #0b0b0f;
+      --card: #15151d;
+      --accent: #e11d48;
+      --accent-2: #f59e0b;
+      --text: #f9fafb;
+      --muted: #a1a1aa;
+      --border: #272733;
+      --green: #16a34a;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .container {
-      width: min(1100px, 92%);
-      margin-inline: auto;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
 
     /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11,11,15,0.9); backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
+      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
     }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      min-height: 68px;
-      gap: 16px;
-    }
-
-    .brand {
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--primary-dark);
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      font-size: 0.95rem;
-    }
-
-    .nav-links a:hover {
-      color: var(--primary-dark);
-    }
-
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      border: 0;
-      cursor: pointer;
-      transition: transform 0.15s ease, background 0.15s ease;
+      border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700;
+      cursor: pointer; font-size: 0.9rem; transition: 0.2s;
     }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #fff;
-    }
-
-    .btn-whatsapp:hover {
-      background: var(--whatsapp-dark);
-    }
-
-    .menu-toggle {
-      display: none;
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+    .btn-green { background: var(--green); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
 
     /* Hero */
     .hero {
-      padding: 64px 0 48px;
-      background: linear-gradient(180deg, #e0f2fe 0%, var(--bg) 100%);
+      position: relative; min-height: 320px; display: flex; align-items: flex-end;
+      overflow: hidden; border-bottom: 1px solid var(--border);
     }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 32px;
-      align-items: center;
+    .hero img.banner {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.45);
     }
-
-    .badge {
-      display: inline-block;
-      background: #bae6fd;
-      color: #0369a1;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-bottom: 14px;
+    .hero-content {
+      position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto;
+      padding: 36px 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between;
     }
-
-    h1 {
-      font-size: clamp(1.9rem, 4vw, 3rem);
-      line-height: 1.2;
-      margin-bottom: 14px;
+    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 900; }
+    .hero p { color: #e4e4e7; max-width: 620px; margin-top: 6px; }
+    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+    .stat {
+      background: rgba(21,21,29,0.85); border: 1px solid var(--border);
+      padding: 8px 14px; border-radius: 12px; font-size: 0.9rem;
     }
-
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .hero-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: 0 12px 30px rgba(2, 132, 199, 0.08);
-    }
-
-    .hero-card h2 {
-      font-size: 1.15rem;
-      margin-bottom: 12px;
-    }
-
-    .hero-card ul {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
+    .stat strong { color: var(--accent-2); }
 
     /* Sections */
-    section {
-      padding: 56px 0;
-    }
+    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px; }
+    .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
+    .section-title h2 { font-size: 1.4rem; }
+    .badge { font-size: 0.8rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
 
-    .section-title {
-      font-size: 1.65rem;
-      margin-bottom: 8px;
-    }
-
-    .section-sub {
-      color: var(--muted);
-      margin-bottom: 28px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
-    }
-
+    /* Products Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
     }
+    .card img { width: 100%; height: 210px; object-fit: cover; background: #1c1c26; }
+    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-title { font-weight: 800; font-size: 1rem; }
+    .card-desc { color: var(--muted); font-size: 0.86rem; flex: 1; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
+    .price { font-weight: 800; color: var(--accent-2); }
 
-    .card h3 {
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-      color: var(--primary-dark);
+    /* Order / Cart Box */
+    .order-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+      padding: 22px; margin-top: 28px;
     }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-
-    /* Booking Form */
-    .booking-box {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-    }
-
-    form {
-      display: grid;
-      gap: 14px;
-    }
-
-    label {
-      display: grid;
-      gap: 6px;
+    .cart-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
+    .cart-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px;
       font-size: 0.92rem;
-      font-weight: 600;
     }
-
-    input,
-    select,
-    textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fff;
+    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .qty-controls button {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); cursor: pointer; font-weight: 700;
     }
-
-    input:focus,
-    select:focus,
-    textarea:focus {
-      outline: 2px solid var(--primary);
-      border-color: transparent;
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
+    input, textarea, select {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.95rem;
     }
+    .note { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
 
-    .info-panel {
-      background: #f0f9ff;
-      border-radius: var(--radius);
-      padding: 22px;
-      display: grid;
-      align-content: start;
-      gap: 12px;
-    }
-
-    /* Footer */
     footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0 92px;
-      color: var(--muted);
-      font-size: 0.92rem;
-      text-align: center;
-    }
-
-    /* Floating WhatsApp Button */
-    .float-whatsapp {
-      position: fixed;
-      left: 18px;
-      bottom: 18px;
-      z-index: 60;
-      background: var(--whatsapp);
-      color: #fff;
-      padding: 13px 18px;
-      border-radius: 999px;
-      font-weight: 700;
-      box-shadow: 0 10px 24px rgba(22, 163, 74, 0.35);
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .float-whatsapp:hover {
-      background: var(--whatsapp-dark);
-    }
-
-    /* Mobile */
-    @media (max-width: 820px) {
-      .hero-grid,
-      .grid-3,
-      .booking-box {
-        grid-template-columns: 1fr;
-      }
-
-      .menu-toggle {
-        display: inline-flex;
-      }
-
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 68px;
-        right: 0;
-        left: 0;
-        background: #fff;
-        border-bottom: 1px solid var(--border);
-        flex-direction: column;
-        padding: 16px 20px;
-        align-items: stretch;
-      }
-
-      .nav-links.open {
-        display: flex;
-      }
+      border-top: 1px solid var(--border); padding: 24px 20px; text-align: center;
+      color: var(--muted); font-size: 0.88rem; margin-top: 40px;
     }
   </style>
 </head>
 <body>
+
   <header>
-    <div class="container nav">
-      <a href="#" class="brand">عيادة الابتسامة الحديثة</a>
-
-      <button class="menu-toggle" id="menuToggle" aria-label="القائمة">☰</button>
-
-      <nav class="nav-links" id="navLinks">
-        <a href="#services">الخدمات</a>
-        <a href="#about">عن العيادة</a>
-        <a href="#booking">حجز موعد</a>
-        <a href="https://wa.me/213550000000" target="_blank" rel="noopener" class="btn btn-whatsapp">واتساب</a>
-      </nav>
+    <div class="brand">التوأم <span>| Twam</span></div>
+    <div class="nav-actions">
+      <a class="btn btn-outline" href="https://www.tiktok.com/@twam.19?_r=1&_t=ZS-9CbgFTAteDv" target="_blank" rel="noopener">تيك توك @twam.19</a>
+      <button class="btn btn-primary" onclick="document.getElementById('order-section').scrollIntoView({behavior:'smooth'})">
+        السلة (<span id="cart-count">0</span>)
+      </button>
     </div>
   </header>
 
-  <main>
-    <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <span class="badge">رعاية سنية حديثة وتعقيم معتمد</span>
-          <h1>ابتسامة صحية بثقة وراحة تامة</h1>
-          <p>
-            نقدم خدمات طب الأسنان التجميلي والعلاجي بأحدث الأجهزة لتقليل الانزعاج وضمان تشخيص دقيق يناسب كل أفراد العائلة.
-          </p>
-          <div class="hero-actions">
-            <a href="#booking" class="btn btn-primary">احجز موعدك الآن</a>
-            <a id="heroWhatsappBtn" href="#" target="_blank" rel="noopener" class="btn btn-whatsapp">
-              حجز سريع عبر واتساب
-            </a>
-          </div>
-        </div>
-
-        <aside class="hero-card">
-          <h2>لماذا يختارنا المرضى؟</h2>
-          <ul>
-            <li>• مواعيد مرنة وحالات طوارئ يومية</li>
-            <li>• خطة علاج واضحة قبل البدء</li>
-            <li>• تعقيم صارم وفق المعايير الطبية</li>
-            <li>• متابعة بعد العلاج مباشرة</li>
-          </ul>
-        </aside>
-      </div>
-    </section>
-
-    <section id="services">
-      <div class="container">
-        <h2 class="section-title">خدماتنا</h2>
-        <p class="section-sub">حلول متكاملة للحفاظ على صحة الأسنان ومظهرها.</p>
-        <div class="grid-3">
-          <article class="card">
-            <h3>تبييض وتجميل الأسنان</h3>
-            <p>إزالة التصبغات وتناسق الابتسامة بطرق آمنة تحافظ على مينا الأسنان.</p>
-          </article>
-          <article class="card">
-            <h3>علاج العصب والحشوات</h3>
-            <p>علاج تسوّس الأسنان وحشوات تجميلية بلون مطابق للسن الطبيعي.</p>
-          </article>
-          <article class="card">
-            <h3>التقويم والزراعة</h3>
-            <p>تصحيح اصطفاف الأسنان وتعويض الأسنان المفقودة بدقة وثبات.</p>
-          </article>
+  <section class="hero">
+    <!-- استبدل banner.jpg برابط صورة البانر الحقيقي بعد رفع الصور -->
+    <img class="banner" src="banner.jpg" alt="بانر التوأم Twam" onerror="this.style.display='none'" />
+    <div class="hero-content">
+      <div>
+        <h1>التوأم | Twam</h1>
+        <p>توأم واحد... عقلية مختلفة · محتوى | تحديات | أعمال — نبني TWAM من الجزائر إلى العالم.</p>
+        <div class="stats">
+          <div class="stat"><strong>785.4 ألف</strong> متابع</div>
+          <div class="stat"><strong>21.4 مليون</strong> إعجاب</div>
+          <div class="stat"><strong>kiousqueTwam</strong></div>
         </div>
       </div>
-    </section>
+      <a class="btn btn-primary" href="#products">تصفّح المنتجات</a>
+    </div>
+  </section>
 
-    <section id="about">
-      <div class="container">
-        <div class="card">
-          <h3>عن الطبيب والفريق</h3>
-          <p>
-            يضم فريقنا أطباء مختصين في العلاج التحفظي وتقويم الأسنان، مع تركيز واضح على الشرح البسيط للحالة وطمأنة المريض قبل أي إجراء.
-          </p>
-        </div>
+  <main class="container">
+    <div class="section-title" id="products">
+      <h2>منتجات TWAM</h2>
+      <span class="badge">نسخة عرض أولية — عدّل الأسعار والصور قبل التسليم</span>
+    </div>
+
+    <div class="grid" id="products-grid"></div>
+
+    <section class="order-box" id="order-section">
+      <h3>إتمام الطلب عبر واتساب</h3>
+      <p class="note">اختر المنتجات من الأعلى ثم أدخل بيانات التوصيل لإرسال الطلب مباشرة إلى واتساب.</p>
+
+      <div class="cart-list" id="cart-list"></div>
+
+      <div class="form-grid">
+        <input type="text" id="customer-name" placeholder="الاسم الكامل" required />
+        <input type="tel" id="customer-phone" placeholder="رقم الهاتف (مثال: 0550000000)" required />
+        <input type="text" id="customer-city" placeholder="الولاية / المدينة والعنوان" required />
+        <select id="order-type">
+          <option value="طلب بالتجزئة">طلب بالتجزئة</option>
+          <option value="طلب جملة / كشك (kiousqueTwam)">طلب جملة / كشك</option>
+        </select>
       </div>
-    </section>
+      <textarea id="customer-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
 
-    <section id="booking">
-      <div class="container">
-        <h2 class="section-title">حجز موعد</h2>
-        <p class="section-sub">املأ البيانات وسنحوّلك مباشرة إلى واتساب لتأكيد الموعد.</p>
-
-        <div class="booking-box">
-          <form id="bookingForm">
-            <label>
-              الاسم الكامل
-              <input type="text" id="patientName" required placeholder="مثال: ياسين منصور" />
-            </label>
-
-            <label>
-              رقم الهاتف
-              <input type="tel" id="patientPhone" required placeholder="0550 00 00 00" />
-            </label>
-
-            <label>
-              الخدمة المطلوبة
-              <select id="serviceType">
-                <option value="فحص واستشارة">فحص واستشارة</option>
-                <option value="تبييض الأسنان">تبييض الأسنان</option>
-                <option value="علاج عصب / حشوة">علاج عصب / حشوة</option>
-                <option value="تقويم أو زراعة">تقويم أو زراعة</option>
-                <option value="حالة طارئة">حالة طارئة</option>
-              </select>
-            </label>
-
-            <label>
-              ملاحظات إضافية (اختياري)
-              <textarea id="notes" rows="3" placeholder="الفترة المفضلة أو وصف بسيط للألم"></textarea>
-            </label>
-
-            <button type="submit" class="btn btn-whatsapp">إرسال طلب الحجز عبر واتساب</button>
-          </form>
-
-          <div class="info-panel">
-            <h3>معلومات العيادة</h3>
-            <p><strong>العنوان:</strong> وسط المدينة — شارع الصحة (عدّل العنوان)</p>
-            <p><strong>ساعات العمل:</strong> السبت – الخميس، 09:00 إلى 18:00</p>
-            <p><strong>تنبيه:</strong> هذا النموذج للحجز المبدئي ولا يخزّن سجلات طبية حساسة.</p>
-          </div>
-        </div>
+      <div style="margin-top: 14px;">
+        <button class="btn btn-green" onclick="sendWhatsAppOrder()">إرسال الطلب عبر واتساب</button>
       </div>
+      <p class="note">ملاحظة: غيّر <code>WHATSAPP_NUMBER</code> داخل الكود إلى رقم التوأم/المبيعات الرسمي بصيغة دولية (مثل <code>213550000000</code>).</p>
     </section>
   </main>
 
   <footer>
-    <div class="container">© <span id="year"></span> عيادة الابتسامة الحديثة لطب الأسنان. جميع الحقوق محفوظة.</div>
+    التوأم | Twam — Born Together, Built Different · نسخة تجريبية للعرض
   </footer>
 
-  <a id="floatWhatsappBtn" href="#" target="_blank" rel="noopener" class="float-whatsapp" aria-label="حجز عبر واتساب">
-    واتساب
-  </a>
-
   <script>
-    // غيّر الرقم إلى رقم واتساب العيادة بالصيغة الدولية بدون أصفار بادئة أو +
-    const CLINIC_WHATSAPP = "213550000000";
+    // ضع رقم واتساب الاستقبال بصيغة دولية بدون + أو أصفار بادئة
+    const WHATSAPP_NUMBER = "213000000000";
 
-    function buildWhatsAppUrl(message) {
-      return `https://wa.me/${CLINIC_WHATSAPP}?text=${encodeURIComponent(message)}`;
+    const products = [
+      {
+        id: "lollipop-cola",
+        name: "مصاصة حامضة بذوق الكولا",
+        desc: "عبوة مصاصات حامضة بنكهة الكولا من سلسلة Twam.",
+        price: 0, // ضع السعر الحقيقي بالدينار أو العملة المعتمدة
+        img: "lollipop-cola.jpg"
+      },
+      {
+        id: "kiwi-candy",
+        name: "حلوى Twam بذوق الكيوي",
+        desc: "علبة حلوى Mini Stick بنكهة الكيوي (Goût Kiwi).",
+        price: 0,
+        img: "kiwi-candy.jpg"
+      },
+      {
+        id: "peach-candy",
+        name: "حلوى Twam بذوق الخوخ",
+        desc: "علبة حلوى Mini Stick بنكهة الخوخ (Pêche).",
+        price: 0,
+        img: "peach-candy.jpg"
+      },
+      {
+        id: "sunflower-seeds",
+        name: "بذور دوار الشمس محمصة ومملحة",
+        desc: "أكياس بذور دوار الشمس من Twam.",
+        price: 0,
+        img: "sunflower-seeds.jpg"
+      },
+      {
+        id: "chewing-gum",
+        name: "علكة Twam (النعناع القوي / البطيخ / النعناع الأخضر)",
+        desc: "تشكيلة علكة بنكهات متعددة بالتعاون مع el Karama.",
+        price: 0,
+        img: "chewing-gum.jpg"
+      }
+    ];
+
+    const cart = {};
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      grid.innerHTML = products.map(p => `
+        <article class="card">
+          <img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%231c1c26%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23a1a1aa%22 font-size=%2218%22 text-anchor=%22middle%22>Twam</text></svg>'" />
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="price-row">
+              <span class="price">${p.price > 0 ? p.price + " د.ج" : "السعر عند الطلب"}</span>
+              <button class="btn btn-primary" onclick="addToCart('${p.id}')">أضف للطلب</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
     }
 
-    // ضبط أزرار واتساب المباشرة
-    const defaultMsg = "مرحباً، أود حجز موعد في عيادة الأسنان.";
-    document.getElementById("heroWhatsappBtn").href = buildWhatsAppUrl(defaultMsg);
-    document.getElementById("floatWhatsappBtn").href = buildWhatsAppUrl(defaultMsg);
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
 
-    // قائمة الجوال
-    const menuToggle = document.getElementById("menuToggle");
-    const navLinks = document.getElementById("navLinks");
-    menuToggle.addEventListener("click", () => {
-      navLinks.classList.toggle("open");
-    });
+    function changeQty(id, delta) {
+      cart[id] = (cart[id] || 0) + delta;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
 
-    // إرسال نموذج الحجز إلى واتساب
-    const bookingForm = document.getElementById("bookingForm");
-    bookingForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("patientName").value.trim();
-      const phone = document.getElementById("patientPhone").value.trim();
-      const service = document.getElementById("serviceType").value;
-      const notes = document.getElementById("notes").value.trim();
+    function renderCart() {
+      const list = document.getElementById("cart-list");
+      const countEl = document.getElementById("cart-count");
+      const entries = Object.entries(cart);
+      const totalQty = entries.reduce((sum, [, q]) => sum + q, 0);
+      countEl.textContent = totalQty;
 
-      const text = [
-        "مرحباً، أرغب في حجز موعد:",
-        `• الاسم: ${name}`,
-        `• الهاتف: ${phone}`,
-        `• الخدمة: ${service}`,
-        notes ? `• ملاحظات: ${notes}` : null
-      ].filter(Boolean).join("\n");
+      if (!entries.length) {
+        list.innerHTML = `<div class="note">السلة فارغة حالياً. اضغط «أضف للطلب» على أي منتج.</div>`;
+        return;
+      }
 
-      window.open(buildWhatsAppUrl(text), "_blank", "noopener");
-    });
+      list.innerHTML = entries.map(([id, qty]) => {
+        const p = products.find(item => item.id === id);
+        return `
+          <div class="cart-item">
+            <div><strong>${p.name}</strong></div>
+            <div class="qty-controls">
+              <button onclick="changeQty('${id}', -1)">-</button>
+              <span>${qty}</span>
+              <button onclick="changeQty('${id}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
 
-    // السنة الحالية
-    document.getElementById("year").textContent = new Date().getFullYear();
+    function sendWhatsAppOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        alert("أضف منتجاً واحداً على الأقل قبل إرسال الطلب.");
+        return;
+      }
+      const name = document.getElementById("customer-name").value.trim();
+      const phone = document.getElementById("customer-phone").value.trim();
+      const city = document.getElementById("customer-city").value.trim();
+      const orderType = document.getElementById("order-type").value;
+      const notes = document.getElementById("customer-notes").value.trim();
+
+      if (!name || !phone || !city) {
+        alert("يرجى تعبئة الاسم ورقم الهاتف والعنوان.");
+        return;
+      }
+
+      const itemsText = entries.map(([id, qty]) => {
+        const p = products.find(item => item.id === id);
+        return `- ${p.name} × ${qty}`;
+      }).join("\n");
+
+      const msg =
+`طلب جديد — التوأم | Twam
+النوع: ${orderType}
+الاسم: ${name}
+الهاتف: ${phone}
+العنوان: ${city}
+
+المنتجات:
+${itemsText}
+${notes ? "ملاحظات: " + notes : ""}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    }
+
+    renderProducts();
+    renderCart();
   </script>
 </body>
 </html>
