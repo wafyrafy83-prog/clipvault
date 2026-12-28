@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>التوأم | Twam — متجر الحلوى والمنتجات</title>
+  <title>متجر Twam | التوأم</title>
   <style>
     :root {
       --bg: #0b0b0f;
@@ -15,219 +15,227 @@
       --border: #272733;
       --green: #16a34a;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
     a { color: inherit; text-decoration: none; }
-
-    /* Header */
     header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(11,11,15,0.9); backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 11, 15, 0.92);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.1rem; }
+    .brand { font-weight: 800; font-size: 1.15rem; }
     .brand span { color: var(--accent); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .btn {
-      border: none; border-radius: 10px; padding: 9px 14px; font-weight: 700;
-      cursor: pointer; font-size: 0.9rem; transition: 0.2s;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-primary:hover { opacity: 0.9; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-green { background: var(--green); color: #fff; width: 100%; padding: 12px; font-size: 1rem; }
-
-    /* Hero */
-    .hero {
-      position: relative; min-height: 320px; display: flex; align-items: flex-end;
-      overflow: hidden; border-bottom: 1px solid var(--border);
-    }
-    .hero img.banner {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.45);
-    }
-    .hero-content {
-      position: relative; z-index: 2; width: 100%; max-width: 1100px; margin: 0 auto;
-      padding: 36px 20px; display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end; justify-content: space-between;
-    }
-    .hero h1 { font-size: clamp(1.6rem, 4vw, 2.5rem); font-weight: 900; }
-    .hero p { color: #e4e4e7; max-width: 620px; margin-top: 6px; }
-    .stats { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
-    .stat {
-      background: rgba(21,21,29,0.85); border: 1px solid var(--border);
-      padding: 8px 14px; border-radius: 12px; font-size: 0.9rem;
-    }
-    .stat strong { color: var(--accent-2); }
-
-    /* Sections */
-    .container { max-width: 1100px; margin: 0 auto; padding: 36px 20px; }
-    .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 10px; flex-wrap: wrap; }
-    .section-title h2 { font-size: 1.4rem; }
-    .badge { font-size: 0.8rem; color: var(--muted); background: var(--card); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
-
-    /* Products Grid */
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .card img { width: 100%; height: 210px; object-fit: cover; background: #1c1c26; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .card-title { font-weight: 800; font-size: 1rem; }
-    .card-desc { color: var(--muted); font-size: 0.86rem; flex: 1; }
-    .price-row { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; }
-    .price { font-weight: 800; color: var(--accent-2); }
-
-    /* Order / Cart Box */
-    .order-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 22px; margin-top: 28px;
-    }
-    .cart-list { display: flex; flex-direction: column; gap: 10px; margin: 14px 0; }
-    .cart-item {
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      background: var(--bg); border: 1px solid var(--border); padding: 10px 12px; border-radius: 12px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      cursor: pointer;
       font-size: 0.92rem;
+      font-weight: 700;
+      background: var(--accent);
+      color: #fff;
     }
-    .qty-controls { display: flex; align-items: center; gap: 8px; }
+    .btn-green { background: var(--green); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .hero {
+      max-width: 1100px;
+      margin: 24px auto 12px;
+      padding: 0 18px;
+    }
+    .hero-box {
+      background: linear-gradient(135deg, rgba(225, 29, 72, 0.16), rgba(245, 158, 11, 0.12));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 1.7rem; }
+    .hero p { margin: 0; color: var(--muted); }
+    .section {
+      max-width: 1100px;
+      margin: 20px auto 48px;
+      padding: 0 18px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      background: #1f1f2b;
+      display: block;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .title { font-weight: 800; font-size: 1rem; }
+    .desc { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .price { color: var(--accent-2); font-weight: 800; font-size: 1.05rem; margin-top: auto; }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(400px, 100%);
+      height: 100%;
+      background: var(--card);
+      border-right: 1px solid var(--border);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+    }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-controls { display: flex; align-items: center; gap: 6px; }
     .qty-controls button {
-      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--card); color: var(--text); cursor: pointer; font-weight: 700;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #232330;
+      color: #fff;
+      cursor: pointer;
     }
-    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 14px 0; }
-    input, textarea, select {
-      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      border-radius: 10px; padding: 10px 12px; font-size: 0.95rem;
-    }
-    .note { color: var(--muted); font-size: 0.82rem; margin-top: 10px; }
-
-    footer {
-      border-top: 1px solid var(--border); padding: 24px 20px; text-align: center;
-      color: var(--muted); font-size: 0.88rem; margin-top: 40px;
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0e0e14;
+      color: #fff;
     }
   </style>
 </head>
 <body>
-
   <header>
-    <div class="brand">التوأم <span>| Twam</span></div>
-    <div class="nav-actions">
-      <a class="btn btn-outline" href="https://www.tiktok.com/@twam.19?_r=1&_t=ZS-9CbgFTAteDv" target="_blank" rel="noopener">تيك توك @twam.19</a>
-      <button class="btn btn-primary" onclick="document.getElementById('order-section').scrollIntoView({behavior:'smooth'})">
-        السلة (<span id="cart-count">0</span>)
-      </button>
-    </div>
+    <div class="brand">Twam <span>@twam.19</span></div>
+    <button class="btn" id="openCartBtn">السلة (<span id="cartCount">0</span>)</button>
   </header>
 
   <section class="hero">
-    <!-- استبدل banner.jpg برابط صورة البانر الحقيقي بعد رفع الصور -->
-    <img class="banner" src="banner.jpg" alt="بانر التوأم Twam" onerror="this.style.display='none'" />
-    <div class="hero-content">
-      <div>
-        <h1>التوأم | Twam</h1>
-        <p>توأم واحد... عقلية مختلفة · محتوى | تحديات | أعمال — نبني TWAM من الجزائر إلى العالم.</p>
-        <div class="stats">
-          <div class="stat"><strong>785.4 ألف</strong> متابع</div>
-          <div class="stat"><strong>21.4 مليون</strong> إعجاب</div>
-          <div class="stat"><strong>kiousqueTwam</strong></div>
-        </div>
-      </div>
-      <a class="btn btn-primary" href="#products">تصفّح المنتجات</a>
+    <div class="hero-box">
+      <h1>تشكيلة حلوى التوأم Twam</h1>
+      <p>اطلب منتجاتك مباشرة وأرسل الطلب عبر واتساب. الأسعار الحالية تجريبية وقابلة للتعديل.</p>
     </div>
   </section>
 
-  <main class="container">
-    <div class="section-title" id="products">
-      <h2>منتجات TWAM</h2>
-      <span class="badge">نسخة عرض أولية — عدّل الأسعار والصور قبل التسليم</span>
-    </div>
-
-    <div class="grid" id="products-grid"></div>
-
-    <section class="order-box" id="order-section">
-      <h3>إتمام الطلب عبر واتساب</h3>
-      <p class="note">اختر المنتجات من الأعلى ثم أدخل بيانات التوصيل لإرسال الطلب مباشرة إلى واتساب.</p>
-
-      <div class="cart-list" id="cart-list"></div>
-
-      <div class="form-grid">
-        <input type="text" id="customer-name" placeholder="الاسم الكامل" required />
-        <input type="tel" id="customer-phone" placeholder="رقم الهاتف (مثال: 0550000000)" required />
-        <input type="text" id="customer-city" placeholder="الولاية / المدينة والعنوان" required />
-        <select id="order-type">
-          <option value="طلب بالتجزئة">طلب بالتجزئة</option>
-          <option value="طلب جملة / كشك (kiousqueTwam)">طلب جملة / كشك</option>
-        </select>
-      </div>
-      <textarea id="customer-notes" rows="2" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-
-      <div style="margin-top: 14px;">
-        <button class="btn btn-green" onclick="sendWhatsAppOrder()">إرسال الطلب عبر واتساب</button>
-      </div>
-      <p class="note">ملاحظة: غيّر <code>WHATSAPP_NUMBER</code> داخل الكود إلى رقم التوأم/المبيعات الرسمي بصيغة دولية (مثل <code>213550000000</code>).</p>
-    </section>
+  <main class="section">
+    <div class="grid" id="productsGrid"></div>
   </main>
 
-  <footer>
-    التوأم | Twam — Born Together, Built Different · نسخة تجريبية للعرض
-  </footer>
+  <div class="drawer-backdrop" id="cartBackdrop">
+    <aside class="drawer">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong>سلة الطلبات</strong>
+        <button class="btn btn-outline" id="closeCartBtn">إغلاق</button>
+      </div>
+      <div id="cartItems"></div>
+      <div style="font-weight:800;">المجموع: <span id="cartTotal">0</span> د.ج</div>
+      <input type="text" id="customerName" placeholder="الاسم الكامل" />
+      <input type="text" id="customerCity" placeholder="الولاية / المدينة" />
+      <button class="btn btn-green" id="sendOrderBtn">إرسال الطلب عبر واتساب</button>
+    </aside>
+  </div>
 
   <script>
-    // ضع رقم واتساب الاستقبال بصيغة دولية بدون + أو أصفار بادئة
-    const WHATSAPP_NUMBER = "213000000000";
+    const WHATSAPP_NUMBER = "213000000000"; // غيّر الرقم إلى رقم الاستقبال الحقيقي
 
     const products = [
       {
-        id: "lollipop-cola",
+        id: "cola-lollipop",
         name: "مصاصة حامضة بذوق الكولا",
         desc: "عبوة مصاصات حامضة بنكهة الكولا من سلسلة Twam.",
-        price: 0, // ضع السعر الحقيقي بالدينار أو العملة المعتمدة
-        img: "lollipop-cola.jpg"
+        price: 350,
+        img: "IMG_1885.jpeg"
       },
       {
         id: "kiwi-candy",
         name: "حلوى Twam بذوق الكيوي",
-        desc: "علبة حلوى Mini Stick بنكهة الكيوي (Goût Kiwi).",
-        price: 0,
-        img: "kiwi-candy.jpg"
+        desc: "علبة حلوى Mini Stick بنكهة الكيوي.",
+        price: 250,
+        img: "IMG_1886.jpeg"
       },
       {
         id: "peach-candy",
         name: "حلوى Twam بذوق الخوخ",
-        desc: "علبة حلوى Mini Stick بنكهة الخوخ (Pêche).",
-        price: 0,
-        img: "peach-candy.jpg"
+        desc: "علبة حلوى Mini Stick بنكهة الخوخ.",
+        price: 250,
+        img: "IMG_1887.jpeg"
       },
       {
         id: "sunflower-seeds",
-        name: "بذور دوار الشمس محمصة ومملحة",
-        desc: "أكياس بذور دوار الشمس من Twam.",
-        price: 0,
-        img: "sunflower-seeds.jpg"
+        name: "بذور دوار الشمس Twam",
+        desc: "بذور محمصة ومملحة من سلسلة التوأم.",
+        price: 300,
+        img: "IMG_1888.jpeg"
       },
       {
-        id: "chewing-gum",
-        name: "علكة Twam (النعناع القوي / البطيخ / النعناع الأخضر)",
-        desc: "تشكيلة علكة بنكهات متعددة بالتعاون مع el Karama.",
-        price: 0,
-        img: "chewing-gum.jpg"
+        id: "twam-gum",
+        name: "علكة Twam",
+        desc: "تشكيلة علكة بنكهات منعشة.",
+        price: 200,
+        img: "IMG_1889.jpeg"
       }
     ];
 
     const cart = {};
 
     function renderProducts() {
-      const grid = document.getElementById("products-grid");
+      const grid = document.getElementById("productsGrid");
       grid.innerHTML = products.map(p => `
         <article class="card">
-          <img src="${p.img}" alt="${p.name}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22240%22><rect width=%22100%25%22 height=%22100%25%22 fill=%22%231c1c26%22/><text x=%2250%25%22 y=%2250%25%22 fill=%22%23a1a1aa%22 font-size=%2218%22 text-anchor=%22middle%22>Twam</text></svg>'" />
+          <img src="${p.img}" alt="${p.name}" onerror="this.style.opacity='0.25'" />
           <div class="card-body">
-            <div class="card-title">${p.name}</div>
-            <div class="card-desc">${p.desc}</div>
-            <div class="price-row">
-              <span class="price">${p.price > 0 ? p.price + " د.ج" : "السعر عند الطلب"}</span>
-              <button class="btn btn-primary" onclick="addToCart('${p.id}')">أضف للطلب</button>
-            </div>
+            <div class="title">${p.name}</div>
+            <p class="desc">${p.desc}</p>
+            <div class="price">${p.price} د.ج</div>
+            <button class="btn" onclick="addToCart('${p.id}')">أضف إلى السلة</button>
           </div>
         </article>
       `).join("");
@@ -239,28 +247,39 @@
     }
 
     function changeQty(id, delta) {
-      cart[id] = (cart[id] || 0) + delta;
-      if (cart[id] <= 0) delete cart[id];
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
       renderCart();
     }
 
     function renderCart() {
-      const list = document.getElementById("cart-list");
-      const countEl = document.getElementById("cart-count");
+      const itemsEl = document.getElementById("cartItems");
+      const countEl = document.getElementById("cartCount");
+      const totalEl = document.getElementById("cartTotal");
+
       const entries = Object.entries(cart);
-      const totalQty = entries.reduce((sum, [, q]) => sum + q, 0);
-      countEl.textContent = totalQty;
+      let totalCount = 0;
+      let totalPrice = 0;
 
       if (!entries.length) {
-        list.innerHTML = `<div class="note">السلة فارغة حالياً. اضغط «أضف للطلب» على أي منتج.</div>`;
+        itemsEl.innerHTML = '<p style="color:#a1a1aa;">السلة فارغة حالياً.</p>';
+        countEl.textContent = "0";
+        totalEl.textContent = "0";
         return;
       }
 
-      list.innerHTML = entries.map(([id, qty]) => {
+      itemsEl.innerHTML = entries.map(([id, qty]) => {
         const p = products.find(item => item.id === id);
+        if (!p) return "";
+        totalCount += qty;
+        totalPrice += p.price * qty;
         return `
           <div class="cart-item">
-            <div><strong>${p.name}</strong></div>
+            <div>
+              <div style="font-weight:700;">${p.name}</div>
+              <div style="color:#a1a1aa; font-size:0.85rem;">${p.price} د.ج</div>
+            </div>
             <div class="qty-controls">
               <button onclick="changeQty('${id}', -1)">-</button>
               <span>${qty}</span>
@@ -269,48 +288,34 @@
           </div>
         `;
       }).join("");
+
+      countEl.textContent = String(totalCount);
+      totalEl.textContent = String(totalPrice);
     }
 
-    function sendWhatsAppOrder() {
+    document.getElementById("openCartBtn").onclick = () => {
+      document.getElementById("cartBackdrop").classList.add("open");
+    };
+    document.getElementById("closeCartBtn").onclick = () => {
+      document.getElementById("cartBackdrop").classList.remove("open");
+    };
+    document.getElementById("sendOrderBtn").onclick = () => {
       const entries = Object.entries(cart);
-      if (!entries.length) {
-        alert("أضف منتجاً واحداً على الأقل قبل إرسال الطلب.");
-        return;
-      }
-      const name = document.getElementById("customer-name").value.trim();
-      const phone = document.getElementById("customer-phone").value.trim();
-      const city = document.getElementById("customer-city").value.trim();
-      const orderType = document.getElementById("order-type").value;
-      const notes = document.getElementById("customer-notes").value.trim();
-
-      if (!name || !phone || !city) {
-        alert("يرجى تعبئة الاسم ورقم الهاتف والعنوان.");
-        return;
-      }
-
-      const itemsText = entries.map(([id, qty]) => {
+      if (!entries.length) return alert("أضف منتجاً واحداً على الأقل.");
+      const name = document.getElementById("customerName").value.trim() || "غير محدد";
+      const city = document.getElementById("customerCity").value.trim() || "غير محدد";
+      let total = 0;
+      const lines = entries.map(([id, qty]) => {
         const p = products.find(item => item.id === id);
-        return `- ${p.name} × ${qty}`;
-      }).join("\n");
-
-      const msg =
-`طلب جديد — التوأم | Twam
-النوع: ${orderType}
-الاسم: ${name}
-الهاتف: ${phone}
-العنوان: ${city}
-
-المنتجات:
-${itemsText}
-${notes ? "ملاحظات: " + notes : ""}`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
-    }
+        total += p.price * qty;
+        return `- ${p.name} × ${qty} (${p.price * qty} د.ج)`;
+      });
+      const msg = `طلب جديد من متجر Twam:\nالاسم: ${name}\nالمدينة: ${city}\n\n${lines.join("\n")}\n\nالمجموع: ${total} د.ج`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    };
 
     renderProducts();
     renderCart();
   </script>
 </body>
 </html>
-    
