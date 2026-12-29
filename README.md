@@ -192,31 +192,6 @@
     .cat-card p { color: var(--muted); font-size: 0.95rem; }
 
     /* Products */
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 22px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
-    .chip {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--rose);
-      color: #fff;
-      border-color: var(--rose);
-    }
-
     .product-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -238,18 +213,6 @@
       object-fit: cover;
       display: block;
     }
-    .upload-btn {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      background: rgba(36, 25, 29, 0.78);
-      color: #fff;
-      font-size: 0.8rem;
-      padding: 6px 12px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .upload-btn input { display: none; }
     .product-body {
       padding: 18px;
       display: flex;
@@ -347,13 +310,10 @@
       </div>
 
       <div class="hero-card">
-        <img id="heroImg" class="hero-preview" src="images/bouquet-pink.jpg" alt="باقة ورود ساتان Watin Roz" />
+        <img class="hero-preview" src="IMG_1943.jpeg" alt="باقة ورود ساتان Watin Roz" />
         <div class="hero-caption">
           <span>@watin0692</span>
-          <label class="upload-btn" style="position:static;background:var(--rose-soft);color:var(--rose);">
-            تغيير صورة الغلاف
-            <input type="file" accept="image/*" onchange="previewFile(this, 'heroImg')" />
-          </label>
+          <span>Watin Roz</span>
         </div>
       </div>
     </section>
@@ -385,15 +345,7 @@
       <div class="section-head">
         <div>
           <h2>المنتجات المعروضة</h2>
-          <p>يمكنك استبدال الصور مباشرة من زر «تغيير الصورة» أو وضعها في مجلد images/</p>
-        </div>
-      </div>
-
-      <div class="toolbar">
-        <div class="filters" id="filters">
-          <button class="chip active" data-filter="all">الكل</button>
-          <button class="chip" data-filter="bouquet">باقات</button>
-          <button class="chip" data-filter="basket">سلال</button>
+          <p>مرتبطة مباشرة بأسماء الصور الثلاث في المستودع</p>
         </div>
       </div>
 
@@ -417,10 +369,9 @@
           <div class="field">
             <label for="productSelect">المنتج المطلوب</label>
             <select id="productSelect">
-              <option>باقة ساتان وردية بالفراشة الذهبية</option>
-              <option>سلة ورود ساتان حمراء وأبيض</option>
-              <option>باقة ساتان وردية وأبيض</option>
-              <option>ربطات جهاز / شموع حنة (حسب الطلب)</option>
+              <option>المنتج 1 (IMG_1943.jpeg)</option>
+              <option>المنتج 2 (IMG_1944.jpeg)</option>
+              <option>المنتج 3 (IMG_1945.jpeg)</option>
             </select>
           </div>
           <div class="field">
@@ -452,83 +403,52 @@
     const products = [
       {
         id: 'p1',
-        category: 'bouquet',
-        tag: 'باقة ساتان',
-        title: 'باقة ساتان وردية بالفراشة الذهبية',
-        desc: 'تنسيق ورد ساتان وردي وأوف وايت مع فراشة معدنية ذهبية وتغليف أنيق.',
-        img: 'images/bouquet-pink.jpg'
+        tag: 'IMG_1943.jpeg',
+        title: 'المنتج 1',
+        desc: 'تنسيق يدوي من تشكيلة Watin Roz.',
+        img: 'IMG_1943.jpeg'
       },
       {
         id: 'p2',
-        category: 'basket',
-        tag: 'سلة هدايا',
-        title: 'سلة ورود ساتان حمراء وأبيض',
-        desc: 'سلة بمقبض مزين بشرائط ساتان حمراء وورود متناسقة للمناسبات الخاصة.',
-        img: 'images/basket-red-white.jpg'
+        tag: 'IMG_1944.jpeg',
+        title: 'المنتج 2',
+        desc: 'تنسيق يدوي من تشكيلة Watin Roz.',
+        img: 'IMG_1944.jpeg'
       },
       {
         id: 'p3',
-        category: 'bouquet',
-        tag: 'باقة ساتان',
-        title: 'باقة ساتان وردية وأبيض',
-        desc: 'تدرجات وردية هادئة مع لمسات ذهبية وربطة لؤلؤية ناعمة.',
-        img: 'images/bouquet-rose-white.jpg'
+        tag: 'IMG_1945.jpeg',
+        title: 'المنتج 3',
+        desc: 'تنسيق يدوي من تشكيلة Watin Roz.',
+        img: 'IMG_1945.jpeg'
       }
     ];
 
     const grid = document.getElementById('productsGrid');
-    const chips = document.querySelectorAll('.chip');
+    grid.innerHTML = products.map(p => `
+      <article class="product-card">
+        <div class="product-media">
+          <img src="${p.img}" alt="${p.title}" />
+        </div>
+        <div class="product-body">
+          <span class="product-tag">${p.tag}</span>
+          <h3>${p.title}</h3>
+          <p>${p.desc}</p>
+          <button class="btn btn-outline" onclick="selectProduct('${p.title} (${p.tag})')">اختيار للطلب</button>
+        </div>
+      </article>
+    `).join('');
 
-    function renderProducts(filter = 'all') {
-      const items = filter === 'all' ? products : products.filter(p => p.category === filter);
-      grid.innerHTML = items.map(p => `
-        <article class="product-card">
-          <div class="product-media">
-            <img id="img-${p.id}" src="${p.img}" alt="${p.title}" />
-            <label class="upload-btn">
-              تغيير الصورة
-              <input type="file" accept="image/*" onchange="previewFile(this, 'img-${p.id}')" />
-            </label>
-          </div>
-          <div class="product-body">
-            <span class="product-tag">${p.tag}</span>
-            <h3>${p.title}</h3>
-            <p>${p.desc}</p>
-            <button class="btn btn-outline" onclick="selectProduct('${p.title}')">اختيار للطلب</button>
-          </div>
-        </article>
-      `).join('');
-    }
-
-    function previewFile(input, imgId) {
-      const file = input.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        const el = document.getElementById(imgId);
-        if (el) el.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function selectProduct(title) {
+    function selectProduct(labelText) {
       const select = document.getElementById('productSelect');
       for (const opt of select.options) {
-        if (opt.value === title) {
-          select.value = title;
+        if (opt.value === labelText) {
+          select.value = labelText;
           break;
         }
       }
       document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
     }
-
-    chips.forEach(chip => {
-      chip.addEventListener('click', () => {
-        chips.forEach(c => c.classList.remove('active'));
-        chip.classList.add('active');
-        renderProducts(chip.dataset.filter);
-      });
-    });
 
     const form = document.getElementById('orderForm');
     const summary = document.getElementById('orderSummary');
@@ -551,7 +471,6 @@
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
-    renderProducts();
   </script>
 </body>
 </html>
