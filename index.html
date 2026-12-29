@@ -1,362 +1,364 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
- <head>
+<head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Watin Roz | ورود ساتان وربطات الجهاز وشموع الحنة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>CAPE ROYALE — معاينة المنتج</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #fdf8f9;
-      --surface: #ffffff;
-      --ink: #24191d;
-      --muted: #6d5960;
-      --rose: #c94b6b;
-      --rose-soft: #f9e6ec;
-      --gold: #b88b3a;
-      --border: #f0dde3;
-      --radius: 20px;
-      --shadow: 0 12px 32px rgba(36, 25, 29, 0.07);
+      --navy: #0e1d34;
+      --navy-dark: #07101e;
+      --gold: #c9a86a;
+      --bg: #f6f4ef;
+      --card: #ffffff;
+      --text: #1b2230;
+      --muted: #616a7a;
+      --border: rgba(14, 29, 52, 0.12);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+
     body {
       font-family: 'Cairo', sans-serif;
       background: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.7;
     }
 
-    .container {
-      width: min(1120px, 92%);
-      margin-inline: auto;
-    }
-
-    /* Header */
-    header {
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: rgba(253, 248, 249, 0.88);
-      border-bottom: 1px solid var(--border);
+      z-index: 20;
+      background: rgba(14, 29, 52, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(201, 168, 106, 0.3);
     }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
     .nav {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 14px 0;
-      gap: 16px;
+      height: 68px;
+      gap: 12px;
     }
+
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      font-size: 1.25rem;
-      color: var(--ink);
+      font-family: 'Cormorant Garamond', serif;
+      letter-spacing: 0.12em;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--gold);
       text-decoration: none;
     }
-    .brand-dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--rose), var(--gold));
-    }
+
     .nav-links {
       display: flex;
-      gap: 20px;
-      list-style: none;
+      gap: 18px;
+      font-size: 0.92rem;
     }
+
     .nav-links a {
+      color: #e9edf5;
       text-decoration: none;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.95rem;
     }
-    .nav-links a:hover { color: var(--rose); }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+      color: #fff;
+      padding: 64px 0;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border: 1px solid rgba(201, 168, 106, 0.55);
+      color: var(--gold);
+      border-radius: 999px;
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .hero p { color: #d5dce8; margin-bottom: 22px; }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border: 0;
-      border-radius: 999px;
       padding: 12px 22px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
       font-family: inherit;
       font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
       text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--rose), #a83552);
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(201, 75, 107, 0.25);
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--ink);
-      border: 1px solid var(--border);
+      transition: 0.2s ease;
     }
 
-    /* Hero */
-    .hero {
-      padding: 56px 0 40px;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+    .btn-gold { background: var(--gold); color: var(--navy-dark); }
+    .btn-gold:hover { filter: brightness(1.06); }
+
+    .btn-outline {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
     }
-    .badge {
-      display: inline-block;
-      background: var(--rose-soft);
-      color: var(--rose);
-      font-weight: 700;
-      font-size: 0.85rem;
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 14px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4vw, 3rem);
-      line-height: 1.25;
-      margin-bottom: 14px;
-    }
-    h1 span { color: var(--rose); }
-    .hero p {
-      color: var(--muted);
-      font-size: 1.05rem;
-      margin-bottom: 24px;
-      max-width: 54ch;
-    }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     .hero-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: var(--shadow);
-    }
-    .hero-preview {
-      width: 100%;
-      aspect-ratio: 4 / 5;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(201, 168, 106, 0.35);
       border-radius: 16px;
-      object-fit: cover;
-      background: var(--rose-soft);
-      display: block;
-    }
-    .hero-caption {
-      margin-top: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.9rem;
-      color: var(--muted);
+      overflow: hidden;
     }
 
-    /* Sections */
-    section { padding: 48px 0; }
+    .hero-card img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      display: block;
+    }
+
+    .section { padding: 64px 0; }
+
     .section-head {
       display: flex;
       justify-content: space-between;
       align-items: end;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 26px;
+      gap: 12px;
+      margin-bottom: 28px;
     }
-    .section-head h2 { font-size: 1.75rem; }
+
+    .section-head h2 { font-size: 1.75rem; color: var(--navy); }
     .section-head p { color: var(--muted); }
 
-    /* Categories */
-    .grid-3 {
+    .angles-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+      gap: 22px;
     }
-    .cat-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-    .cat-card h3 { font-size: 1.15rem; margin-bottom: 8px; color: var(--rose); }
-    .cat-card p { color: var(--muted); font-size: 0.95rem; }
 
-    /* Products */
-    .product-card {
-      background: var(--surface);
+    .angle-card {
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 16px;
       overflow: hidden;
-      box-shadow: var(--shadow);
+      box-shadow: 0 10px 28px rgba(14, 29, 52, 0.06);
       display: flex;
       flex-direction: column;
     }
-    .product-media {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      background: var(--rose-soft);
-      overflow: hidden;
-    }
-    .product-media img {
+
+    .angle-card img {
       width: 100%;
-      height: 100%;
+      aspect-ratio: 4 / 5;
       object-fit: cover;
+      cursor: zoom-in;
       display: block;
     }
-    .product-body {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-    }
-    .product-tag {
-      font-size: 0.8rem;
-      color: var(--gold);
-      font-weight: 700;
-    }
-    .product-body h3 { font-size: 1.1rem; }
-    .product-body p { color: var(--muted); font-size: 0.9rem; flex: 1; }
 
-    /* Order Box */
+    .angle-body { padding: 18px; }
+    .angle-tag {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #8c6a2d;
+      background: rgba(201, 168, 106, 0.18);
+      padding: 2px 10px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+    .angle-body h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 6px; }
+    .angle-body p { font-size: 0.92rem; color: var(--muted); }
+
     .order-box {
-      background: var(--surface);
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
+      border-radius: 18px;
       padding: 28px;
-      box-shadow: var(--shadow);
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 24px;
     }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-    label { font-weight: 700; font-size: 0.9rem; }
-    input, select, textarea {
+
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
+    .field input, .field select, .field textarea {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
+      padding: 11px 14px;
+      border-radius: 10px;
       border: 1px solid var(--border);
       font-family: inherit;
-      background: var(--bg);
-      color: var(--ink);
+      font-size: 0.95rem;
+      background: #fcfbfa;
     }
+
     .summary-box {
-      background: var(--rose-soft);
-      border-radius: 16px;
-      padding: 20px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 14px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .summary-box pre {
+      white-space: pre-wrap;
+      font-family: 'Cairo', sans-serif;
       font-size: 0.92rem;
-      white-space: pre-line;
+      color: #e6ecf5;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 16, 30, 0.9);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 50;
+    }
+
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 14px; }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     footer {
-      border-top: 1px solid var(--border);
+      background: var(--navy-dark);
+      color: #b7c2d4;
+      text-align: center;
       padding: 26px 0;
-      margin-top: 30px;
-      color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.9rem;
     }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    footer a { color: var(--rose); font-weight: 700; text-decoration: none; }
 
-    @media (max-width: 860px) {
-      .hero, .grid-3, .order-box { grid-template-columns: 1fr; }
+    footer a { color: var(--gold); text-decoration: none; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .angles-grid, .order-box { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
 </head>
 <body>
-  <header>
+  <header class="topbar">
     <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-dot"></span>
-        <span>Watin Roz</span>
-      </a>
-      <ul class="nav-links">
-        <li><a href="#categories">التشكيلة</a></li>
-        <li><a href="#products">المنتجات</a></li>
-        <li><a href="#order">اطلب الآن</a></li>
-      </ul>
-      <a class="btn btn-primary" href="#order">احجز طلبيتك</a>
+      <a class="brand" href="#">CAPE ROYALE</a>
+      <nav class="nav-links">
+        <a href="#angles">زوايا المنتج</a>
+        <a href="#order">اطلب الآن</a>
+        <a href="https://www.tiktok.com/@cape.royale?_r=1&_t=ZS-9CdfPcNL8Xi" target="_blank" rel="noopener">تيك توك</a>
+      </nav>
     </div>
   </header>
 
-  <main>
-    <section class="hero container">
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <span class="badge">تصميم يدوي لكل المناسبات</span>
-        <h1>لمسات <span>Watin Roz</span> لتفاصيل مناسبتك</h1>
+        <span class="badge">NEW COLLECTION • AUTUMN / WINTER</span>
+        <h1>كاب محبوك بحواف كروشيه — أناقة ملكية بتفاصيل دقيقة</h1>
         <p>
-          تشكيلة مختارة من ورود الساتان، ربطات الجهاز، وشموع الحنة بتنسيقات أنيقة تناسب الهدايا والأعراس.
+          معاينة تفاعلية مخصصة لعلامة <strong>CAPE ROYALE</strong> تعرض القطعة نفسها من ثلاث زوايا مستقلة
+          لتوضيح القصة الكاملة، حواف الكروشيه، وقرب النسيج قبل إتمام الطلب.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#products">تصفح المنتجات</a>
-          <a class="btn btn-outline" href="https://www.tiktok.com/@watin0692?_r=1&_t=ZS-9CdbMW2mDoY" target="_blank" rel="noopener">حساب TikTok</a>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a class="btn btn-gold" href="#angles">استعرض الزوايا الثلاث</a>
+          <a class="btn btn-outline" href="https://www.tiktok.com/@cape.royale?_r=1&_t=ZS-9CdfPcNL8Xi" target="_blank" rel="noopener">@cape.royale</a>
         </div>
       </div>
-
       <div class="hero-card">
-        <img class="hero-preview" src="IMG_1943.jpeg" alt="باقة ورود ساتان Watin Roz" />
-        <div class="hero-caption">
-          <span>@watin0692</span>
-          <span>Watin Roz</span>
-        </div>
+        <img src="IMG_1948.jpeg" alt="CAPE ROYALE — الواجهة الكاملة" />
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="categories" class="container">
+  <section id="angles" class="section">
+    <div class="container">
       <div class="section-head">
         <div>
-          <h2>ماذا نقدم؟</h2>
-          <p>تنسيقات مخصصة حسب الألوان والمناسبة</p>
-        </div>
-      </div>
-      <div class="grid-3">
-        <article class="cat-card">
-          <h3>ورود الساتان</h3>
-          <p>باقات وسلال يدوية بتفاصيل شرائط وفراشات ذهبية تدوم طويلاً.</p>
-        </article>
-        <article class="cat-card">
-          <h3>ربطات الجهاز</h3>
-          <p>تجهيز أنيق ومرتب يليق بمناسبات الخطوبة والأعراس.</p>
-        </article>
-        <article class="cat-card">
-          <h3>شموع الحنة</h3>
-          <p>لمسات احتفالية متناسقة مع ألوان الديكور والهدايا.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="products" class="container">
-      <div class="section-head">
-        <div>
-          <h2>المنتجات المعروضة</h2>
-          <p>مرتبطة مباشرة بأسماء الصور الثلاث في المستودع</p>
+          <h2>المنتج من 3 زوايا</h2>
+          <p>اضغط على أي صورة لتكبيرها وملاحظة التفاصيل.</p>
         </div>
       </div>
 
-      <div class="grid-3" id="productsGrid"></div>
-    </section>
+      <div class="angles-grid">
+        <article class="angle-card">
+          <img src="IMG_1948.jpeg" alt="زاوية 1: الإطلالة الكاملة" data-zoom />
+          <div class="angle-body">
+            <span class="angle-tag">الزاوية 01 • كاملة</span>
+            <h3>الإطلالة الأمامية الكاملة</h3>
+            <p>توضح انسيابية الكاب وطوله وحواف الكروشيه السفلية والأكمام.</p>
+          </div>
+        </article>
 
-    <section id="order" class="container">
+        <article class="angle-card">
+          <img src="IMG_1949.jpeg" alt="زاوية 2: تفاصيل الكتف والياقة" data-zoom />
+          <div class="angle-body">
+            <span class="angle-tag">الزاوية 02 • تفاصيل</span>
+            <h3>الياقة والزر والتطريز</h3>
+            <p>إبراز متقن لزر الإغلاق المنسجم مع الخيط والغرز المتداخلة.</p>
+          </div>
+        </article>
+
+        <article class="angle-card">
+          <img src="IMG_1950.jpeg" alt="زاوية 3: قراءة قريبة للنسيج" data-zoom />
+          <div class="angle-body">
+            <span class="angle-tag">الزاوية 03 • خامة</span>
+            <h3>قرب النسيج والحياكة</h3>
+            <p>فحص مباشر لملمس الصوف الرمادي وكثافة الكروشيه على الحواف.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="order" class="section" style="padding-top:0;">
+    <div class="container">
       <div class="section-head">
         <div>
-          <h2>تجهيز طلبية</h2>
-          <p>اختر المنتج وأرسل تفاصيلك لتأكيد الطلب</p>
+          <h2>تجهيز طلب سريع للعميلة</h2>
+          <p>املئي البيانات لتوليد ملخص طلب جاهز للنسخ وإرساله عبر تيك توك أو واتساب.</p>
         </div>
       </div>
 
@@ -364,113 +366,96 @@
         <form id="orderForm">
           <div class="field">
             <label for="customerName">الاسم</label>
-            <input id="customerName" type="text" placeholder="اكتب اسمك" required />
+            <input id="customerName" type="text" placeholder="مثال: سارة" required />
           </div>
           <div class="field">
-            <label for="productSelect">المنتج المطلوب</label>
-            <select id="productSelect">
-              <option>المنتج 1 (IMG_1943.jpeg)</option>
-              <option>المنتج 2 (IMG_1944.jpeg)</option>
-              <option>المنتج 3 (IMG_1945.jpeg)</option>
+            <label for="angleChoice">الزاوية المرجعية في الطلب</label>
+            <select id="angleChoice">
+              <option value="الزاوية 01 (IMG_1948.jpeg)">الزاوية 01 — الإطلالة الكاملة</option>
+              <option value="الزاوية 02 (IMG_1949.jpeg)">الزاوية 02 — الياقة والتفاصيل</option>
+              <option value="الزاوية 03 (IMG_1950.jpeg)">الزاوية 03 — قرب النسيج</option>
             </select>
           </div>
           <div class="field">
-            <label for="notes">اللون أو ملاحظات التغليف</label>
-            <textarea id="notes" rows="3" placeholder="مثال: إضافة شريط ذهبي أو بطاقة إهداء"></textarea>
+            <label for="city">المدينة / الولاية</label>
+            <input id="city" type="text" placeholder="مثال: سطيف" />
           </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="submit" class="btn btn-primary">توليد ملخص الطلب</button>
-            <button type="button" id="copyBtn" class="btn btn-outline">نسخ الملخص</button>
+          <div class="field">
+            <label for="notes">ملاحظات إضافية</label>
+            <textarea id="notes" rows="3" placeholder="المقاس أو موعد التوصيل..."></textarea>
           </div>
         </form>
 
-        <div>
-          <label style="display:block;margin-bottom:8px;">ملخص الطلب الجاهز للإرسال</label>
-          <div class="summary-box" id="orderSummary">املأ النموذج لتوليد ملخص الطلب هنا.</div>
+        <div class="summary-box">
+          <div>
+            <h3 style="color:var(--gold); margin-bottom:10px;">ملخص الطلب</h3>
+            <pre id="summaryText">المنتج: CAPE ROYALE — Crochet-Trim Knit Cape
+الزاوية: الزاوية 01 (IMG_1948.jpeg)</pre>
+          </div>
+          <button id="copyBtn" class="btn btn-gold" type="button">نسخ ملخص الطلب</button>
         </div>
       </div>
-    </section>
-  </main>
+    </div>
+  </section>
+
+  <div id="lightbox" class="lightbox" aria-hidden="true">
+    <button id="closeLightbox" class="lightbox-close" type="button">إغلاق ✕</button>
+    <img id="lightboxImg" src="" alt="معاينة مكبرة" />
+  </div>
 
   <footer>
-    <div class="container footer-inner">
-      <span>© <span id="year"></span> Watin Roz</span>
-      <a href="https://www.tiktok.com/@watin0692?_r=1&_t=ZS-9CdbMW2mDoY" target="_blank" rel="noopener">TikTok: @watin0692</a>
+    <div class="container">
+      CAPE ROYALE • <a href="https://www.tiktok.com/@cape.royale?_r=1&_t=ZS-9CdfPcNL8Xi" target="_blank" rel="noopener">حساب تيك توك</a>
     </div>
   </footer>
 
   <script>
-    const products = [
-      {
-        id: 'p1',
-        tag: 'IMG_1943.jpeg',
-        title: 'المنتج 1',
-        desc: 'تنسيق يدوي من تشكيلة Watin Roz.',
-        img: 'IMG_1943.jpeg'
-      },
-      {
-        id: 'p2',
-        tag: 'IMG_1944.jpeg',
-        title: 'المنتج 2',
-        desc: 'تنسيق يدوي من تشكيلة Watin Roz.',
-        img: 'IMG_1944.jpeg'
-      },
-      {
-        id: 'p3',
-        tag: 'IMG_1945.jpeg',
-        title: 'المنتج 3',
-        desc: 'تنسيق يدوي من تشكيلة Watin Roz.',
-        img: 'IMG_1945.jpeg'
-      }
-    ];
+    const form = document.getElementById('orderForm');
+    const summaryText = document.getElementById('summaryText');
+    const copyBtn = document.getElementById('copyBtn');
 
-    const grid = document.getElementById('productsGrid');
-    grid.innerHTML = products.map(p => `
-      <article class="product-card">
-        <div class="product-media">
-          <img src="${p.img}" alt="${p.title}" />
-        </div>
-        <div class="product-body">
-          <span class="product-tag">${p.tag}</span>
-          <h3>${p.title}</h3>
-          <p>${p.desc}</p>
-          <button class="btn btn-outline" onclick="selectProduct('${p.title} (${p.tag})')">اختيار للطلب</button>
-        </div>
-      </article>
-    `).join('');
+    function updateSummary() {
+      const name = document.getElementById('customerName').value.trim() || 'غير محدد';
+      const angle = document.getElementById('angleChoice').value;
+      const city = document.getElementById('city').value.trim() || 'غير محددة';
+      const notes = document.getElementById('notes').value.trim() || 'لا توجد ملاحظات';
 
-    function selectProduct(labelText) {
-      const select = document.getElementById('productSelect');
-      for (const opt of select.options) {
-        if (opt.value === labelText) {
-          select.value = labelText;
-          break;
-        }
-      }
-      document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+      summaryText.textContent =
+`طلب جديد — CAPE ROYALE
+الاسم: ${name}
+المدينة: ${city}
+المرجع: ${angle}
+ملاحظات: ${notes}`;
     }
 
-    const form = document.getElementById('orderForm');
-    const summary = document.getElementById('orderSummary');
+    form.addEventListener('input', updateSummary);
+    form.addEventListener('change', updateSummary);
 
-    form.addEventListener('submit', e => {
-      e.preventDefault();
-      const name = document.getElementById('customerName').value.trim();
-      const product = document.getElementById('productSelect').value;
-      const notes = document.getElementById('notes').value.trim() || 'لا توجد ملاحظات إضافية';
-      summary.textContent = `طلب جديد - Watin Roz\nالاسم: ${name}\nالمنتج: ${product}\nالملاحظات: ${notes}`;
-    });
-
-    document.getElementById('copyBtn').addEventListener('click', async () => {
+    copyBtn.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(summary.textContent);
-        alert('تم نسخ ملخص الطلب.');
+        await navigator.clipboard.writeText(summaryText.textContent);
+        copyBtn.textContent = 'تم النسخ ✓';
+        setTimeout(() => (copyBtn.textContent = 'نسخ ملخص الطلب'), 1800);
       } catch {
-        alert('انسخ النص يدوياً من مربع الملخص.');
+        copyBtn.textContent = 'انسخ يدوياً من المربع';
       }
     });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const closeLightbox = document.getElementById('closeLightbox');
+
+    document.querySelectorAll('[data-zoom]').forEach((img) => {
+      img.addEventListener('click', () => {
+        lightboxImg.src = img.getAttribute('src');
+        lightbox.classList.add('open');
+      });
+    });
+
+    closeLightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.classList.remove('open');
+    });
   </script>
 </body>
 </html>
