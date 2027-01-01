@@ -3,459 +3,398 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CAPE ROYALE — معاينة المنتج</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet" />
+  <title>FlipSites | مواقع إلكترونية فاخرة</title>
   <style>
     :root {
-      --navy: #0e1d34;
-      --navy-dark: #07101e;
-      --gold: #c9a86a;
-      --bg: #f6f4ef;
-      --card: #ffffff;
-      --text: #1b2230;
-      --muted: #616a7a;
-      --border: rgba(14, 29, 52, 0.12);
+      --bg: #070709;
+      --card: #121216;
+      --gold: #d4af37;
+      --gold-soft: #f3dc8a;
+      --text: #f7f4ec;
+      --muted: #b6ae96;
+      --border: rgba(212, 175, 55, 0.28);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: radial-gradient(circle at top, #1d1708 0%, var(--bg) 55%);
       color: var(--text);
-      line-height: 1.7;
+      line-height: 1.65;
+      padding: 20px;
     }
 
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: rgba(14, 29, 52, 0.96);
-      backdrop-filter: blur(10px);
-      color: #fff;
-      border-bottom: 1px solid rgba(201, 168, 106, 0.3);
-    }
+    .container { max-width: 1050px; margin: 0 auto; }
 
-    .container {
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .nav {
+    header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      height: 68px;
+      align-items: center;
       gap: 12px;
+      padding: 14px 20px;
+      background: rgba(18, 18, 22, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 28px;
+      position: sticky;
+      top: 12px;
+      backdrop-filter: blur(10px);
+      z-index: 10;
     }
 
     .brand {
-      font-family: 'Cormorant Garamond', serif;
-      letter-spacing: 0.12em;
-      font-size: 1.45rem;
+      font-weight: 800;
+      font-size: 1.25rem;
+      color: var(--gold-soft);
+      letter-spacing: 0.5px;
+    }
+
+    .lang-btn {
+      background: linear-gradient(135deg, var(--gold), #9c7918);
+      color: #09090b;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
       font-weight: 700;
-      color: var(--gold);
-      text-decoration: none;
+      cursor: pointer;
     }
-
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      font-size: 0.92rem;
-    }
-
-    .nav-links a {
-      color: #e9edf5;
-      text-decoration: none;
-    }
-
-    .nav-links a:hover { color: var(--gold); }
 
     .hero {
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy));
-      color: #fff;
-      padding: 64px 0;
-      border-bottom: 3px solid var(--gold);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: 32px;
-      align-items: center;
+      text-align: center;
+      padding: 46px 22px;
+      background: linear-gradient(180deg, rgba(212,175,55,0.12), rgba(18,18,22,0.92));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 28px;
     }
 
     .badge {
       display: inline-block;
-      padding: 4px 12px;
-      border: 1px solid rgba(201, 168, 106, 0.55);
-      color: var(--gold);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      font-size: 0.9rem;
       margin-bottom: 14px;
     }
 
     h1 {
-      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
-      line-height: 1.25;
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--gold-soft);
       margin-bottom: 12px;
     }
 
-    .hero p { color: #d5dce8; margin-bottom: 22px; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 10px;
-      border: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-weight: 700;
-      text-decoration: none;
-      transition: 0.2s ease;
+    .hero p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 24px;
     }
 
-    .btn-gold { background: var(--gold); color: var(--navy-dark); }
-    .btn-gold:hover { filter: brightness(1.06); }
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-gold, .btn-outline {
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--gold);
+      display: inline-block;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #09090b;
+    }
 
     .btn-outline {
       background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: var(--gold-soft);
     }
 
-    .hero-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(201, 168, 106, 0.35);
-      border-radius: 16px;
-      overflow: hidden;
-    }
-
-    .hero-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      display: block;
-    }
-
-    .section { padding: 64px 0; }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
-
-    .section-head h2 { font-size: 1.75rem; color: var(--navy); }
-    .section-head p { color: var(--muted); }
-
-    .angles-grid {
+    .grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 30px;
     }
 
-    .angle-card {
+    .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      overflow: hidden;
-      box-shadow: 0 10px 28px rgba(14, 29, 52, 0.06);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .angle-card img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      cursor: zoom-in;
-      display: block;
-    }
-
-    .angle-body { padding: 18px; }
-    .angle-tag {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #8c6a2d;
-      background: rgba(201, 168, 106, 0.18);
-      padding: 2px 10px;
-      border-radius: 999px;
-      display: inline-block;
-      margin-bottom: 8px;
-    }
-    .angle-body h3 { font-size: 1.12rem; color: var(--navy); margin-bottom: 6px; }
-    .angle-body p { font-size: 0.92rem; color: var(--muted); }
-
-    .order-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-
-    .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; color: var(--navy); }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      font-family: inherit;
-      font-size: 0.95rem;
-      background: #fcfbfa;
-    }
-
-    .summary-box {
-      background: var(--navy);
-      color: #fff;
-      border-radius: 14px;
+      border-radius: 20px;
       padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .summary-box pre {
-      white-space: pre-wrap;
-      font-family: 'Cairo', sans-serif;
-      font-size: 0.92rem;
-      color: #e6ecf5;
-      background: rgba(255, 255, 255, 0.06);
+    .card h3 { color: var(--gold-soft); font-size: 1.15rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .order-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 26px;
+    }
+
+    .order-box h2 { color: var(--gold-soft); margin-bottom: 6px; }
+    .guarantee { color: var(--gold); font-weight: 700; margin-bottom: 18px; }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.92rem; color: var(--gold-soft); }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0b0b0e;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .discount-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .discount-note {
+      margin-top: 8px;
+      font-size: 0.9rem;
+      color: var(--gold-soft);
+    }
+
+    .submit-btn {
+      margin-top: 18px;
+      width: 100%;
       padding: 14px;
-      border-radius: 10px;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 16, 30, 0.9);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 50;
-    }
-
-    .lightbox.open { display: flex; }
-    .lightbox img { max-width: 100%; max-height: 88vh; border-radius: 14px; }
-    .lightbox-close {
-      position: fixed;
-      top: 18px;
-      left: 18px;
-      background: var(--gold);
-      color: var(--navy-dark);
       border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-weight: 700;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #09090b;
+      font-weight: 800;
+      font-size: 1rem;
       cursor: pointer;
     }
 
     footer {
-      background: var(--navy-dark);
-      color: #b7c2d4;
       text-align: center;
-      padding: 26px 0;
+      color: var(--muted);
       font-size: 0.9rem;
-    }
-
-    footer a { color: var(--gold); text-decoration: none; }
-
-    @media (max-width: 900px) {
-      .hero-grid, .angles-grid, .order-box { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
+      margin-top: 26px;
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="container nav">
-      <a class="brand" href="#">CAPE ROYALE</a>
-      <nav class="nav-links">
-        <a href="#angles">زوايا المنتج</a>
-        <a href="#order">اطلب الآن</a>
-        <a href="https://www.tiktok.com/@cape.royale?_r=1&_t=ZS-9CdfPcNL8Xi" target="_blank" rel="noopener">تيك توك</a>
-      </nav>
-    </div>
-  </header>
+  <div class="container">
+    <header>
+      <div class="brand">FlipSites • @flipsites5</div>
+      <button class="lang-btn" id="langToggle" type="button">English</button>
+    </header>
 
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <span class="badge">NEW COLLECTION • AUTUMN / WINTER</span>
-        <h1>كاب محبوك بحواف كروشيه — أناقة ملكية بتفاصيل دقيقة</h1>
-        <p>
-          معاينة تفاعلية مخصصة لعلامة <strong>CAPE ROYALE</strong> تعرض القطعة نفسها من ثلاث زوايا مستقلة
-          لتوضيح القصة الكاملة، حواف الكروشيه، وقرب النسيج قبل إتمام الطلب.
-        </p>
-        <div style="display:flex; gap:12px; flex-wrap:wrap;">
-          <a class="btn btn-gold" href="#angles">استعرض الزوايا الثلاث</a>
-          <a class="btn btn-outline" href="https://www.tiktok.com/@cape.royale?_r=1&_t=ZS-9CdfPcNL8Xi" target="_blank" rel="noopener">@cape.royale</a>
-        </div>
+    <section class="hero">
+      <div class="badge" id="badgeText">الدفع بعد أن يعجبك الموقع</div>
+      <h1 id="heroTitle">مواقع ترفع مبيعات محلك من أول نظرة</h1>
+      <p id="heroDesc">
+        نصمم مواقع فاخرة وسريعة للمحلات والأنشطة التجارية، مع إرسال طلبك مباشرة إلى واتساب واستفساراتك عبر تيك توك.
+      </p>
+      <div class="actions">
+        <a class="btn-gold" href="#orderForm" id="ctaOrder">اطلب موقعك الآن</a>
+        <a class="btn-outline" href="https://www.tiktok.com/@flipsites5?_r=1&_t=ZS-9CiTFDYXCXY" target="_blank" rel="noopener" id="ctaTiktok">استفسار عبر تيك توك</a>
       </div>
-      <div class="hero-card">
-        <img src="IMG_1948.jpeg" alt="CAPE ROYALE — الواجهة الكاملة" />
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="angles" class="section">
-    <div class="container">
-      <div class="section-head">
+    <section class="grid">
+      <article class="card">
         <div>
-          <h2>المنتج من 3 زوايا</h2>
-          <p>اضغط على أي صورة لتكبيرها وملاحظة التفاصيل.</p>
+          <h3 id="s1Title">1. موقع تعريفي للمحل</h3>
+          <p id="s1Desc">صفحة سريعة تعرض موقعك، ساعات العمل، وأفضل منتجاتك مع زر تواصل مباشر.</p>
         </div>
-      </div>
+        <button class="btn-outline" type="button" onclick="selectService('موقع تعريفي للمحل', 'Landing Page')" id="s1Btn">اطلب موقعك التعريفي</button>
+      </article>
 
-      <div class="angles-grid">
-        <article class="angle-card">
-          <img src="IMG_1948.jpeg" alt="زاوية 1: الإطلالة الكاملة" data-zoom />
-          <div class="angle-body">
-            <span class="angle-tag">الزاوية 01 • كاملة</span>
-            <h3>الإطلالة الأمامية الكاملة</h3>
-            <p>توضح انسيابية الكاب وطوله وحواف الكروشيه السفلية والأكمام.</p>
-          </div>
-        </article>
-
-        <article class="angle-card">
-          <img src="IMG_1949.jpeg" alt="زاوية 2: تفاصيل الكتف والياقة" data-zoom />
-          <div class="angle-body">
-            <span class="angle-tag">الزاوية 02 • تفاصيل</span>
-            <h3>الياقة والزر والتطريز</h3>
-            <p>إبراز متقن لزر الإغلاق المنسجم مع الخيط والغرز المتداخلة.</p>
-          </div>
-        </article>
-
-        <article class="angle-card">
-          <img src="IMG_1950.jpeg" alt="زاوية 3: قراءة قريبة للنسيج" data-zoom />
-          <div class="angle-body">
-            <span class="angle-tag">الزاوية 03 • خامة</span>
-            <h3>قرب النسيج والحياكة</h3>
-            <p>فحص مباشر لملمس الصوف الرمادي وكثافة الكروشيه على الحواف.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="order" class="section" style="padding-top:0;">
-    <div class="container">
-      <div class="section-head">
+      <article class="card">
         <div>
-          <h2>تجهيز طلب سريع للعميلة</h2>
-          <p>املئي البيانات لتوليد ملخص طلب جاهز للنسخ وإرساله عبر تيك توك أو واتساب.</p>
+          <h3 id="s2Title">2. كتالوج رقمي / قائمة QR</h3>
+          <p id="s2Desc">اعرض منتجاتك أو أطباقك وأسعارها بوضوح وعدّلها في ثوانٍ دون إعادة طباعة.</p>
         </div>
-      </div>
+        <button class="btn-outline" type="button" onclick="selectService('كتالوج رقمي / قائمة QR', 'QR Menu / Catalog')" id="s2Btn">اطلب كتالوج QR</button>
+      </article>
 
-      <div class="order-box">
-        <form id="orderForm">
+      <article class="card">
+        <div>
+          <h3 id="s3Title">3. نظام حجز مواعيد</h3>
+          <p id="s3Desc">نظّم حجوزات الزبائن وقلّل الفوضى والرسائل المتكررة لعيادتك أو مركزك.</p>
+        </div>
+        <button class="btn-outline" type="button" onclick="selectService('نظام حجز مواعيد', 'Booking System')" id="s3Btn">اطلب صفحة الحجز</button>
+      </article>
+    </section>
+
+    <section class="order-box" id="orderForm">
+      <h2 id="formTitle">نموذج طلب الموقع</h2>
+      <div class="guarantee" id="guaranteeText">✓ الدفع بعد أن يعجبك الموقع — بدون مخاطرة</div>
+
+      <form onsubmit="sendToWhatsApp(event)">
+        <div class="form-grid">
           <div class="field">
-            <label for="customerName">الاسم</label>
-            <input id="customerName" type="text" placeholder="مثال: سارة" required />
-          </div>
-          <div class="field">
-            <label for="angleChoice">الزاوية المرجعية في الطلب</label>
-            <select id="angleChoice">
-              <option value="الزاوية 01 (IMG_1948.jpeg)">الزاوية 01 — الإطلالة الكاملة</option>
-              <option value="الزاوية 02 (IMG_1949.jpeg)">الزاوية 02 — الياقة والتفاصيل</option>
-              <option value="الزاوية 03 (IMG_1950.jpeg)">الزاوية 03 — قرب النسيج</option>
+            <label for="service" id="lblService">الخدمة المطلوبة</label>
+            <select id="service" required>
+              <option value="موقع تعريفي للمحل">موقع تعريفي للمحل</option>
+              <option value="كتالوج رقمي / قائمة QR">كتالوج رقمي / قائمة QR</option>
+              <option value="نظام حجز مواعيد">نظام حجز مواعيد</option>
             </select>
           </div>
-          <div class="field">
-            <label for="city">المدينة / الولاية</label>
-            <input id="city" type="text" placeholder="مثال: سطيف" />
-          </div>
-          <div class="field">
-            <label for="notes">ملاحظات إضافية</label>
-            <textarea id="notes" rows="3" placeholder="المقاس أو موعد التوصيل..."></textarea>
-          </div>
-        </form>
 
-        <div class="summary-box">
-          <div>
-            <h3 style="color:var(--gold); margin-bottom:10px;">ملخص الطلب</h3>
-            <pre id="summaryText">المنتج: CAPE ROYALE — Crochet-Trim Knit Cape
-الزاوية: الزاوية 01 (IMG_1948.jpeg)</pre>
+          <div class="field">
+            <label for="budget" id="lblBudget">الميزانية المقترحة (د.ج / USD)</label>
+            <input id="budget" type="number" min="1" placeholder="مثال: 15000" oninput="updateDiscount()" required />
           </div>
-          <button id="copyBtn" class="btn btn-gold" type="button">نسخ ملخص الطلب</button>
+
+          <div class="field">
+            <label for="discountCode" id="lblDiscount">كود الخصم</label>
+            <div class="discount-row">
+              <input id="discountCode" type="text" placeholder="FLIP10 / VIP20" />
+              <button class="btn-outline" type="button" onclick="updateDiscount()" id="applyBtn">تطبيق</button>
+            </div>
+            <div class="discount-note" id="discountResult"></div>
+          </div>
+
+          <div class="field">
+            <label for="clientName" id="lblName">اسمك أو اسم المحل</label>
+            <input id="clientName" type="text" placeholder="مثال: محل الأناقة" required />
+          </div>
+
+          <div class="field full">
+            <label for="description" id="lblDesc">الوصف: كيف يجب أن أخدم لك الموقع؟</label>
+            <textarea id="description" rows="4" placeholder="اشرح فكرة الموقع، الألوان، المنتجات أو المواعيد المطلوبة..." required></textarea>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
 
-  <div id="lightbox" class="lightbox" aria-hidden="true">
-    <button id="closeLightbox" class="lightbox-close" type="button">إغلاق ✕</button>
-    <img id="lightboxImg" src="" alt="معاينة مكبرة" />
+        <button class="submit-btn" type="submit" id="submitBtn">إرسال الطلب إلى واتساب (0671959853)</button>
+      </form>
+    </section>
+
+    <footer>
+      <span id="footerText">FlipSites (@flipsites5) — واتساب: 0671959853</span> •
+      <a href="https://www.tiktok.com/@flipsites5?_r=1&_t=ZS-9CiTFDYXCXY" target="_blank" rel="noopener" style="color:var(--gold-soft);">TikTok</a>
+    </footer>
   </div>
 
-  <footer>
-    <div class="container">
-      CAPE ROYALE • <a href="https://www.tiktok.com/@cape.royale?_r=1&_t=ZS-9CdfPcNL8Xi" target="_blank" rel="noopener">حساب تيك توك</a>
-    </div>
-  </footer>
-
   <script>
-    const form = document.getElementById('orderForm');
-    const summaryText = document.getElementById('summaryText');
-    const copyBtn = document.getElementById('copyBtn');
+    const WHATSAPP_NUMBER = "213671959853"; // 0671959853 بصيغة دولية للجزائر
+    let currentLang = "ar";
 
-    function updateSummary() {
-      const name = document.getElementById('customerName').value.trim() || 'غير محدد';
-      const angle = document.getElementById('angleChoice').value;
-      const city = document.getElementById('city').value.trim() || 'غير محددة';
-      const notes = document.getElementById('notes').value.trim() || 'لا توجد ملاحظات';
+    const codes = { FLIP10: 0.10, GOLD15: 0.15, VIP20: 0.20 };
 
-      summaryText.textContent =
-`طلب جديد — CAPE ROYALE
-الاسم: ${name}
-المدينة: ${city}
-المرجع: ${angle}
-ملاحظات: ${notes}`;
+    const i18n = {
+      ar: {
+        dir: "rtl", lang: "ar", toggle: "English",
+        badge: "الدفع بعد أن يعجبك الموقع",
+        heroTitle: "مواقع ترفع مبيعات محلك من أول نظرة",
+        heroDesc: "نصمم مواقع فاخرة وسريعة للمحلات والأنشطة التجارية، مع إرسال طلبك مباشرة إلى واتساب واستفساراتك عبر تيك توك.",
+        ctaOrder: "اطلب موقعك الآن", ctaTiktok: "استفسار عبر تيك توك",
+        s1Title: "1. موقع تعريفي للمحل", s1Desc: "صفحة سريعة تعرض موقعك، ساعات العمل، وأفضل منتجاتك مع زر تواصل مباشر.", s1Btn: "اطلب موقعك التعريفي",
+        s2Title: "2. كتالوج رقمي / قائمة QR", s2Desc: "اعرض منتجاتك أو أطباقك وأسعارها بوضوح وعدّلها في ثوانٍ دون إعادة طباعة.", s2Btn: "اطلب كتالوج QR",
+        s3Title: "3. نظام حجز مواعيد", s3Desc: "نظّم حجوزات الزبائن وقلّل الفوضى والرسائل المتكررة لعيادتك أو مركزك.", s3Btn: "اطلب صفحة الحجز",
+        formTitle: "نموذج طلب الموقع",
+        guarantee: "✓ الدفع بعد أن يعجبك الموقع — بدون مخاطرة",
+        lblService: "الخدمة المطلوبة", lblBudget: "الميزانية المقترحة (د.ج / USD)",
+        lblDiscount: "كود الخصم", applyBtn: "تطبيق", lblName: "اسمك أو اسم المحل",
+        lblDesc: "الوصف: كيف يجب أن أخدم لك الموقع؟",
+        submitBtn: "إرسال الطلب إلى واتساب (0671959853)",
+        footerText: "FlipSites (@flipsites5) — واتساب: 0671959853"
+      },
+      en: {
+        dir: "ltr", lang: "en", toggle: "العربية",
+        badge: "Pay only after you love the website",
+        heroTitle: "Luxury Websites That Convert at First Glance",
+        heroDesc: "High-impact websites for shops and businesses, with instant WhatsApp order routing and TikTok inquiries.",
+        ctaOrder: "Order Your Website", ctaTiktok: "Ask on TikTok",
+        s1Title: "1. Store Landing Page", s1Desc: "Fast single page showcasing your location, hours, top items, and direct contact.", s1Btn: "Order Landing Page",
+        s2Title: "2. Digital Catalog / QR Menu", s2Desc: "Display products or dishes with clear pricing and instant updates without reprinting.", s2Btn: "Order QR Catalog",
+        s3Title: "3. Booking System", s3Desc: "Organize appointments and reduce repetitive messages for clinics or studios.", s3Btn: "Order Booking Page",
+        formTitle: "Website Order Form",
+        guarantee: "✓ Pay after you approve the site — zero risk",
+        lblService: "Required Service", lblBudget: "Estimated Budget (DZD / USD)",
+        lblDiscount: "Discount Code", applyBtn: "Apply", lblName: "Your Name or Shop Name",
+        lblDesc: "Description: How should I build your website?",
+        submitBtn: "Send Order to WhatsApp (0671959853)",
+        footerText: "FlipSites (@flipsites5) — WhatsApp: 0671959853"
+      }
+    };
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      currentLang = currentLang === "ar" ? "en" : "ar";
+      const t = i18n[currentLang];
+      document.documentElement.dir = t.dir;
+      document.documentElement.lang = t.lang;
+      Object.entries(t).forEach(([k, v]) => {
+        const el = document.getElementById(k);
+        if (el) el.textContent = v;
+      });
+      updateDiscount();
+    });
+
+    function selectService(arVal, enVal) {
+      const sel = document.getElementById("service");
+      sel.value = currentLang === "ar" ? arVal : enVal;
+      document.getElementById("orderForm").scrollIntoView({ behavior: "smooth" });
     }
 
-    form.addEventListener('input', updateSummary);
-    form.addEventListener('change', updateSummary);
+    function updateDiscount() {
+      const budget = parseFloat(document.getElementById("budget").value) || 0;
+      const code = document.getElementById("discountCode").value.trim().toUpperCase();
+      const out = document.getElementById("discountResult");
 
-    copyBtn.addEventListener('click', async () => {
-      try {
-        await navigator.clipboard.writeText(summaryText.textContent);
-        copyBtn.textContent = 'تم النسخ ✓';
-        setTimeout(() => (copyBtn.textContent = 'نسخ ملخص الطلب'), 1800);
-      } catch {
-        copyBtn.textContent = 'انسخ يدوياً من المربع';
+      if (!code) { out.textContent = ""; return; }
+      if (codes[code]) {
+        const rate = codes[code];
+        const finalPrice = (budget * (1 - rate)).toFixed(0);
+        out.textContent = currentLang === "ar"
+          ? `تم تطبيق خصم ${rate * 100}% — المبلغ بعد الخصم: ${finalPrice}`
+          : `${rate * 100}% discount applied — Final estimate: ${finalPrice}`;
+      } else {
+        out.textContent = currentLang === "ar" ? "كود غير صالح (جرّب FLIP10)" : "Invalid code (try FLIP10)";
       }
-    });
+    }
 
-    const lightbox = document.getElementById('lightbox');
-    const lightboxImg = document.getElementById('lightboxImg');
-    const closeLightbox = document.getElementById('closeLightbox');
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const service = document.getElementById("service").value;
+      const budget = document.getElementById("budget").value;
+      const code = document.getElementById("discountCode").value.trim().toUpperCase() || "لا يوجد";
+      const name = document.getElementById("clientName").value.trim();
+      const desc = document.getElementById("description").value.trim();
 
-    document.querySelectorAll('[data-zoom]').forEach((img) => {
-      img.addEventListener('click', () => {
-        lightboxImg.src = img.getAttribute('src');
-        lightbox.classList.add('open');
-      });
-    });
+      const msg =
+        `طلب موقع جديد - FlipSites\n` +
+        `الاسم/المحل: ${name}\n` +
+        `الخدمة: ${service}\n` +
+        `الميزانية: ${budget}\n` +
+        `كود الخصم: ${code}\n` +
+        `الوصف: ${desc}\n` +
+        `الشرط: الدفع بعد أن يعجبني الموقع`;
 
-    closeLightbox.addEventListener('click', () => lightbox.classList.remove('open'));
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) lightbox.classList.remove('open');
-    });
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    }
   </script>
 </body>
 </html>
